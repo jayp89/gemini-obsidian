@@ -1,0 +1,27 @@
+{
+  "name": "claude-obsidian",
+  "version": "1.6.0",
+  "description": "Gemini + Obsidian knowledge companion. Sets up a persistent, compounding wiki vault. Based on Andrej Karpathy's LLM Wiki pattern.",
+  "author": "AgriciDaniel",
+  "repository": "https://github.com/AgriciDaniel/claude-obsidian",
+  "contextFileName": "GEMINI.md",
+  "commandsDirectory": ".gemini/commands",
+  "hooksDirectory": ".gemini/hooks",
+  "skillsDirectory": "skills",
+  "agentsDirectory": "agents",
+  "keywords": [
+    "obsidian",
+    "knowledge-base",
+    "wiki",
+    "memory",
+    "notetaker",
+    "second-brain",
+    "vault",
+    "markdown",
+    "llm-wiki",
+    "karpathy",
+    "pkm",
+    "canvas",
+    "visual"
+  ]
+}

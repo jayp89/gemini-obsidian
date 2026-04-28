@@ -1,0 +1,10 @@
+description = "Open, create, or update a visual canvas — add images, text, PDFs, wiki pages, and banana-generated assets to Obsidian canvas files."
+prompt = """
+Read the `canvas` skill (available via `activate_skill canvas`). Then run the operation matching your command.
+
+The command you typed was: /canvas {{args}}
+
+Default canvas: `wiki/canvases/main.canvas`
+
+If the canvas file does not exist, create it before adding anything.
+"""

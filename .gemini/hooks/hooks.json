@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${workspacePath}/.gemini/hooks/scripts/session_start.sh"
+          }
+        ]
+      }
+    ],
+    "AfterTool": [
+      {
+        "matcher": "write_file|replace_with_git_merge_diff",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${workspacePath}/.gemini/hooks/scripts/after_tool.sh"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "exit|prompt_input_exit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${workspacePath}/.gemini/hooks/scripts/session_end.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

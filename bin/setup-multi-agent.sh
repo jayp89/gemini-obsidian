@@ -67,8 +67,11 @@ link_if_missing "$SKILLS_DIR" "$HOME/.codex/skills/claude-obsidian" "Codex CLI"
 # OpenCode
 link_if_missing "$SKILLS_DIR" "$HOME/.opencode/skills/claude-obsidian" "OpenCode"
 
-# Gemini CLI
-link_if_missing "$SKILLS_DIR" "$HOME/.gemini/skills/claude-obsidian" "Gemini CLI"
+# Gemini CLI (Legacy skills link)
+link_if_missing "$SKILLS_DIR" "$HOME/.gemini/skills/claude-obsidian" "Gemini CLI Skills"
+
+# Gemini CLI (Extension link - recommended)
+link_if_missing "$REPO_ROOT" "$HOME/.gemini/extensions/claude-obsidian" "Gemini CLI Extension"
 
 # Cursor (workspace-local)
 link_if_missing "$SKILLS_DIR" "$REPO_ROOT/.cursor/skills" "Cursor"
@@ -84,4 +87,4 @@ echo "  - Claude Code: open the project, type /wiki"
 echo "  - Codex CLI:   codex --list-skills | grep claude-obsidian"
 echo "  - Cursor:      open the project, ask 'what skills do you have?'"
 echo "  - Windsurf:    open in Cascade, ask the same"
-echo "  - Gemini CLI:  gemini --list-skills (if supported)"
+echo "  - Gemini CLI:  gemini extensions list | grep claude-obsidian"
