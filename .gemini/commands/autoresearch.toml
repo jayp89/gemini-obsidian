@@ -1,0 +1,18 @@
+description = "Run an autonomous research loop on a topic. Searches the web, synthesizes findings, and files everything into the wiki as structured pages."
+prompt = """
+Read the `autoresearch` skill (available via `activate_skill autoresearch`). Then run the research loop.
+
+Usage:
+- `/autoresearch [topic]` — research a specific topic.
+- `/autoresearch` — offer top 5 vault-frontier pages as topic candidates if DragonScale is available.
+
+The command you typed was: /autoresearch {{args}}
+
+Before starting, read `skills/autoresearch/references/program.md` to load the research constraints and objectives.
+
+If no vault is set up yet, say: \"No wiki vault found. Run /wiki first to set one up.\"
+
+After research is complete, update wiki/index.md, wiki/log.md, and wiki/hot.md.
+
+Report how many pages were created and what the key findings are.
+"""

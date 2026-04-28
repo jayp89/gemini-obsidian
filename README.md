@@ -48,7 +48,7 @@ Most Obsidian AI plugins are chat interfaces - they answer questions about your 
 | **Session memory** | Hot cache persists between conversations | No | No |
 | **Vault maintenance** | 8-category lint (orphans, dead links, gaps) | No | No |
 | **Autonomous research** | 3-round web research with gap-filling | No | No |
-| **Multi-model support** | Claude, Gemini, Codex, Cursor, Windsurf | Claude only | Multiple |
+| **Multi-model support** | Claude, Gemini CLI, Codex, Cursor, Windsurf | Claude only | Multiple |
 | **Visual canvas** | Via [claude-canvas](https://github.com/AgriciDaniel/claude-canvas) companion | No | No |
 | **Query with citations** | Cites specific wiki pages | Cites similar notes | Cites notes |
 | **Batch ingestion** | Parallel agents for multiple sources | No | No |
@@ -97,7 +97,25 @@ claude plugin list
 
 ---
 
-### Option 3: Add to an existing vault
+### Option 3: Install as Gemini CLI Extension
+
+Gemini CLI support is native via the extension manifest.
+
+```bash
+# Install the extension
+gemini extensions install AgriciDaniel/claude-obsidian
+```
+
+In any Gemini CLI session: `/wiki`. Gemini walks you through vault setup.
+
+To check it worked:
+```bash
+gemini extensions list
+```
+
+---
+
+### Option 4: Add to an existing vault
 
 Copy `WIKI.md` into your vault root. Paste into Claude:
 

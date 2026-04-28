@@ -1,62 +1,72 @@
-# claude-obsidian: Gemini CLI Instructions
+# claude-obsidian — Gemini + Obsidian Wiki Vault
 
-This repo is a knowledge base companion that builds persistent, compounding Obsidian wiki vaults using Andrej Karpathy's LLM Wiki pattern. The skills are written in the cross-platform Agent Skills format and work in Gemini CLI / Antigravity alongside Claude Code.
+This folder is a Gemini CLI extension and an Obsidian vault.
 
-## Skills Discovery
+**Extension name:** `claude-obsidian`
+**Skills:** `wiki`, `wiki-ingest`, `wiki-query`, `wiki-lint`
+**Vault path:** This directory (open in Obsidian directly)
 
-Skills live in `skills/<name>/SKILL.md`. To make them available to Gemini CLI:
+## What This Vault Is For
 
-```bash
-ln -s "$(pwd)/skills" ~/.gemini/skills/claude-obsidian
+This vault demonstrates the LLM Wiki pattern — a persistent, compounding knowledge base for Gemini + Obsidian. Drop any source, ask any question, and the wiki grows richer with every session.
+
+## Vault Structure
+
+```
+.raw/           source documents — immutable, Gemini reads but never modifies
+wiki/           Gemini-generated knowledge base
+_templates/     Obsidian Templater templates
+_attachments/   images and PDFs referenced by wiki pages
 ```
 
-Or run the bundled installer:
+## How to Use
 
-```bash
-bash bin/setup-multi-agent.sh
+Drop a source file into `.raw/`, then tell Gemini: "ingest [filename]".
+
+Ask any question. Gemini reads the index first, then drills into relevant pages.
+
+Run `/wiki` to scaffold a new vault or check setup status.
+
+Run "lint the wiki" every 10-15 ingests to catch orphans and gaps.
+
+## Cross-Project Access
+
+To reference this wiki from another Gemini CLI project, add to that project's GEMINI.md:
+
+```markdown
+## Wiki Knowledge Base
+Path: /path/to/this/vault
+
+When you need context not already in this project:
+1. Read wiki/hot.md first (recent context, ~500 words)
+2. If not enough, read wiki/index.md
+3. If you need domain specifics, read wiki/<domain>/_index.md
+4. Only then read individual wiki pages
+
+Do NOT read the wiki for general coding questions or things already in this project.
 ```
 
-## Skills
+## Plugin Skills
 
-| Skill | What it does |
-|---|---|
-| `wiki` | Scaffolds a new vault, manages hot cache, routes to sub-skills |
-| `wiki-ingest` | Reads sources (files, URLs, images) and creates 8-15 wiki pages each |
-| `wiki-query` | Answers questions from the wiki with three depth modes |
-| `wiki-lint` | Health checks: orphans, dead links, stale claims, gaps |
-| `save` | Files the current conversation as a wiki note |
-| `autoresearch` | Autonomous research loop: search → fetch → synthesize → file |
-| `canvas` | Creates and edits Obsidian canvas (.canvas) files |
-| `defuddle` | Cleans web pages before ingest (saves 40-60% tokens) |
-| `obsidian-markdown` | Obsidian Flavored Markdown syntax reference |
-| `obsidian-bases` | Obsidian Bases (.base files): native database views |
+| Skill | Trigger |
+|-------|---------|
+| `wiki` | Setup, scaffold, route to sub-skills |
+| `wiki-ingest` | Single or batch source ingestion |
+| `wiki-query` | Answer from wiki content |
+| `wiki-lint` | Health check |
+| `save` | File the current conversation as a structured wiki note |
+| `autoresearch` | Autonomous research loop: search, fetch, synthesize, file |
+| `canvas` | Visual layer: add images, PDFs, notes to Obsidian canvas |
 
-## Trigger Phrases (Examples)
+## Custom Commands
 
-- "set up wiki" → `wiki`
-- "ingest this article" → `wiki-ingest`
-- "ingest https://example.com/article" → `wiki-ingest` (URL mode)
-- "what do you know about X" → `wiki-query`
-- "lint the wiki" → `wiki-lint`
-- "save this conversation" → `save`
-- "research [topic]" → `autoresearch`
+| Command | Description |
+|---------|-------------|
+| `/wiki` | Bootstrap or check the wiki vault |
+| `/save` | Save conversation/insight to wiki |
+| `/autoresearch` | Run autonomous research loop |
+| `/canvas` | Manage visual Obsidian canvas |
 
-## Vault Conventions
+## Automatic Context
 
-- `.raw/`: source documents, immutable (never modify)
-- `wiki/`: agent-generated knowledge (you own this)
-- `wiki/hot.md`: recent context cache (~500 tokens), read first at session start
-- `wiki/index.md`: master catalog
-- `.raw/.manifest.json`: delta tracking for ingest
-
-## Bootstrap
-
-On first session:
-1. Read this file + the project `CLAUDE.md`
-2. If `wiki/hot.md` exists, silently read it to restore recent context
-3. Wait for user to type `/wiki` or `ingest` or `query`
-
-## Project Links
-
-- Plugin: https://github.com/AgriciDaniel/claude-obsidian
-- Pattern: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+This extension automatically loads `wiki/hot.md` at session start and auto-commits wiki changes to git after tool use.
